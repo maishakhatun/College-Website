@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crestwood University — Excellence in Education</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 50:'#f0f4f8', 100:'#d9e2ec', 200:'#bcccdc', 300:'#9fb3c8', 400:'#829ab1', 500:'#627d98', 600:'#486581', 700:'#334e68', 800:'#243b53', 900:'#102a43' },
+            gold: { 50:'#fff9e6', 100:'#ffedb3', 200:'#ffe080', 300:'#ffd34d', 400:'#ffc61a', 500:'#c9952d', 600:'#a67920', 700:'#835d15', 800:'#60410b', 900:'#3d2601' },
+            brand: { 50:'#eff6ff', 100:'#dbeafe', 200:'#bfdbfe', 300:'#93c5fd', 400:'#60a5fa', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8', 800:'#1e40af', 900:'#1e3a5f' }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #1e293b; background: #ffffff; overflow-x: hidden; }
+
+    /* Ticker */
+    .ticker-wrap { overflow: hidden; width: 100%; }
+    .ticker-content {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: ticker 40s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left.active { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right.active { opacity: 1; transform: translateX(0); }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+    /* Stagger children */
+    .stagger-children .reveal:nth-child(1) { transition-delay: 0ms; }
+    .stagger-children .reveal:nth-child(2) { transition-delay: 100ms; }
+    .stagger-children .reveal:nth-child(3) { transition-delay: 200ms; }
+    .stagger-children .reveal:nth-child(4) { transition-delay: 300ms; }
+    .stagger-children .reveal:nth-child(5) { transition-delay: 400ms; }
+    .stagger-children .reveal:nth-child(6) { transition-delay: 500ms; }
+    .stagger-children .reveal:nth-child(7) { transition-delay: 600ms; }
+    .stagger-children .reveal:nth-child(8) { transition-delay: 700ms; }
+
+    /* Page transitions */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .page-section.active-page {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Hero video overlay */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(16, 42, 67, 0.92) 0%, rgba(30, 58, 95, 0.85) 40%, rgba(37, 99, 235, 0.7) 100%);
+    }
+
+    /* Navbar */
+    .navbar-scrolled {
+      background: rgba(255, 255, 255, 0.97) !important;
+      box-shadow: 0 1px 20px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(20px);
+    }
+    .navbar-scrolled .nav-link { color: #334e68 !important; }
+    .navbar-scrolled .nav-link:hover { color: #2563eb !important; }
+    .navbar-scrolled .nav-logo { color: #102a43 !important; }
+    .navbar-scrolled .nav-cta {
+      background: #2563eb !important;
+      color: #fff !important;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #c9952d;
+      transition: width 0.3s, left 0.3s;
+    }
+    .nav-link:hover::after,
+    .nav-link.active-link::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* Course card hover */
+    .course-card {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(30, 58, 95, 0.15);
+    }
+
+    /* Filter button */
+    .filter-btn {
+      transition: all 0.3s;
+    }
+    .filter-btn.active-filter {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Form input focus */
+    .form-input {
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      outline: none;
+    }
+    .form-input.error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+    .form-input.success {
+      border-color: #22c55e;
+    }
+
+    /* Stat counter */
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(to bottom, #2563eb, #c9952d);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 9999;
+      padding: 16px 24px;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 500;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 400px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .toast.show { transform: translateX(0); }
+    .toast-success { background: linear-gradient(135deg, #059669, #10b981); }
+    .toast-error { background: linear-gradient(135deg, #dc2626, #ef4444); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+
+    /* Pulse dot */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+    .pulse-dot { animation: pulse-dot 2s infinite; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #2563eb, #c9952d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-gold {
+      background: linear-gradient(90deg, #c9952d 0%, #ffd34d 50%, #c9952d 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Floating shapes */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    @keyframes float-medium {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(-3deg); }
+    }
+    .float-slow { animation: float-slow 6s ease-in-out infinite; }
+    .float-medium { animation: float-medium 4s ease-in-out infinite; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    /* Video fallback gradient */
+    .hero-gradient-fallback {
+      background: linear-gradient(135deg, #102a43 0%, #1e3a5f 30%, #1d4ed8 70%, #2563eb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast container -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Announcement Ticker -->
+  <div class="bg-navy-900 text-white py-2 relative z-50">
+    <div class="ticker-wrap">
+      <div class="ticker-content text-sm font-medium">
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-gold-400 rounded-full pulse-dot"></span> Admissions Open for 2025-26 — Apply Now!</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-brand-400 rounded-full pulse-dot"></span> National Science Conference — March 15-17, 2025</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span> Crestwood ranks #12 in National University Rankings 2025</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-gold-400 rounded-full pulse-dot"></span> Scholarship applications deadline extended to April 30</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-brand-400 rounded-full pulse-dot"></span> New AI & Machine Learning Lab inaugurated</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span> 95.2% placement rate for graduating batch 2024</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-gold-400 rounded-full pulse-dot"></span> Admissions Open for 2025-26 — Apply Now!</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-brand-400 rounded-full pulse-dot"></span> National Science Conference — March 15-17, 2025</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span> Crestwood ranks #12 in National University Rankings 2025</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-gold-400 rounded-full pulse-dot"></span> Scholarship applications deadline extended to April 30</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-brand-400 rounded-full pulse-dot"></span> New AI & Machine Learning Lab inaugurated</span>
+        <span class="inline-flex items-center gap-2 mx-8"><span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span> 95.2% placement rate for graduating batch 2024</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-8 left-0 right-0 z-40 transition-all duration-500 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="nav-logo flex items-center gap-3 text-white transition-colors duration-300">
+        <div class="w-10 h-10 bg-gold-500 rounded-lg flex items-center justify-center">
+          <span class="font-display font-bold text-navy-900 text-lg">C</span>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg leading-none block">Crestwood</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] opacity-80">University</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#home" class="nav-link text-white text-sm font-medium tracking-wide active-link" data-page="home">Home</a>
+        <a href="#about" class="nav-link text-white text-sm font-medium tracking-wide" data-page="about">About</a>
+        <a href="#courses" class="nav-link text-white text-sm font-medium tracking-wide" data-page="courses">Courses</a>
+        <a href="#admissions" class="nav-link text-white text-sm font-medium tracking-wide" data-page="admissions">Admissions</a>
+        <a href="#contact" class="nav-link text-white text-sm font-medium tracking-wide" data-page="contact">Contact</a>
+      </div>
+
+      <!-- CTA + Mobile Toggle -->
+      <div class="flex items-center gap-4">
+        <a href="#admissions" class="nav-cta hidden sm:inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-white hover:text-navy-900 transition-all duration-300">
+          Apply Now
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <button id="mobileToggle" class="lg:hidden text-white p-2">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-50 bg-navy-900/98 backdrop-blur-xl flex flex-col">
+    <div class="flex items-center justify-between p-6">
+      <div class="flex items-center gap-3 text-white">
+        <div class="w-10 h-10 bg-gold-500 rounded-lg flex items-center justify-center">
+          <span class="font-display font-bold text-navy-900 text-lg">C</span>
+        </div>
+        <span class="font-display font-bold text-lg">Crestwood</span>
+      </div>
+      <button id="mobileClose" class="text-white p-2">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <div class="flex-1 flex flex-col items-center justify-center gap-6">
+      <a href="#home" class="mobile-nav-link text-white text-2xl font-display font-medium hover:text-gold-400 transition-colors" data-page="home">Home</a>
+      <a href="#about" class="mobile-nav-link text-white text-2xl font-display font-medium hover:text-gold-400 transition-colors" data-page="about">About</a>
+      <a href="#courses" class="mobile-nav-link text-white text-2xl font-display font-medium hover:text-gold-400 transition-colors" data-page="courses">Courses</a>
+      <a href="#admissions" class="mobile-nav-link text-white text-2xl font-display font-medium hover:text-gold-400 transition-colors" data-page="admissions">Admissions</a>
+      <a href="#contact" class="mobile-nav-link text-white text-2xl font-display font-medium hover:text-gold-400 transition-colors" data-page="contact">Contact</a>
+      <a href="#admissions" class="mt-4 bg-gold-500 text-navy-900 px-8 py-3 rounded-full font-semibold text-lg hover:bg-gold-400 transition-colors mobile-nav-link">Apply Now</a>
+    </div>
+  </div>
+
+  <!-- ======================== HOME PAGE ======================== -->
+  <section id="page-home" class="page-section active-page">
+
+    <!-- Hero -->
+    <div class="relative min-h-screen flex items-center overflow-hidden">
+      <!-- Video Background -->
+      <div class="absolute inset-0">
+        <video autoplay muted loop playsinline class="w-full h-full object-cover" poster="https://picsum.photos/seed/crestwood-campus/1920/1080.jpg">
+          <source src="https://videos.pexels.com/video-files/856974/856974-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay absolute inset-0"></div>
+        <!-- Fallback gradient if video doesn't load -->
+        <div class="hero-gradient-fallback absolute inset-0 -z-10"></div>
+      </div>
+
+      <!-- Floating shapes -->
+      <div class="absolute top-20 right-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl float-slow"></div>
+      <div class="absolute bottom-20 left-10 w-48 h-48 bg-gold-500/10 rounded-full blur-3xl float-medium"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20">
+        <div class="max-w-3xl">
+          <div class="reveal inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-2 mb-8">
+            <span class="w-2 h-2 bg-gold-400 rounded-full pulse-dot"></span>
+            <span class="text-white/90 text-sm font-medium">Established 1892 — A Legacy of Excellence</span>
+          </div>
+          <h1 class="reveal font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.05] mb-6" style="transition-delay:100ms">
+            Where Ambition<br>
+            Meets <span class="shimmer-gold">Opportunity</span>
+          </h1>
+          <p class="reveal text-lg sm:text-xl text-white/75 leading-relaxed mb-10 max-w-xl" style="transition-delay:200ms">
+            Join a community of 25,000+ scholars, innovators, and leaders shaping the future across 120+ programs of study.
+          </p>
+          <div class="reveal flex flex-wrap gap-4" style="transition-delay:300ms">
+            <a href="#admissions" class="inline-flex items-center gap-2 bg-gold-500 text-navy-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gold-400 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-gold-500/25">
+              Start Your Journey
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="#about" class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all duration-300">
+              <i data-lucide="play-circle" class="w-5 h-5"></i>
+              Virtual Tour
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Stats -->
+        <div class="reveal mt-20 grid grid-cols-2 sm:grid-cols-4 gap-4" style="transition-delay:500ms">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl font-bold text-white" data-counter="130">0</div>
+            <div class="text-white/60 text-sm mt-1">Years of Legacy</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl font-bold text-white" data-counter="25000" data-suffix="+">0</div>
+            <div class="text-white/60 text-sm mt-1">Students</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl font-bold text-white" data-counter="95" data-suffix="%">0</div>
+            <div class="text-white/60 text-sm mt-1">Placement Rate</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl font-bold text-white" data-counter="120" data-suffix="+">0</div>
+            <div class="text-white/60 text-sm mt-1">Programs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50">
+        <span class="text-xs uppercase tracking-widest">Scroll</span>
+        <div class="w-5 h-8 border-2 border-white/30 rounded-full flex justify-center pt-1.5">
+          <div class="w-1 h-2 bg-white/50 rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Highlights -->
+    <div class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8 stagger-children">
+          <div class="reveal group bg-navy-50 rounded-3xl p-8 hover:bg-navy-900 transition-all duration-500 cursor-pointer">
+            <div class="w-14 h-14 bg-brand-100 group-hover:bg-brand-600 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-500">
+              <i data-lucide="graduation-cap" class="w-7 h-7 text-brand-600 group-hover:text-white transition-colors duration-500"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors duration-500">World-Class Faculty</h3>
+            <p class="text-navy-500 group-hover:text-navy-200 leading-relaxed transition-colors duration-500">800+ professors with PhDs from top global universities including MIT, Oxford, and Stanford.</p>
+          </div>
+          <div class="reveal group bg-navy-50 rounded-3xl p-8 hover:bg-navy-900 transition-all duration-500 cursor-pointer">
+            <div class="w-14 h-14 bg-gold-50 group-hover:bg-gold-500 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-500">
+              <i data-lucide="flask-conical" class="w-7 h-7 text-gold-600 group-hover:text-navy-900 transition-colors duration-500"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors duration-500">Cutting-Edge Research</h3>
+            <p class="text-navy-500 group-hover:text-navy-200 leading-relaxed transition-colors duration-500">$200M+ in annual research funding across 50+ interdisciplinary labs and centers.</p>
+          </div>
+          <div class="reveal group bg-navy-50 rounded-3xl p-8 hover:bg-navy-900 transition-all duration-500 cursor-pointer">
+            <div class="w-14 h-14 bg-green-50 group-hover:bg-green-500 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-500">
+              <i data-lucide="globe" class="w-7 h-7 text-green-600 group-hover:text-white transition-colors duration-500"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-navy-900 group-hover:text-white mb-3 transition-colors duration-500">Global Network</h3>
+            <p class="text-navy-500 group-hover:text-navy-200 leading-relaxed transition-colors duration-500">Partnerships with 150+ universities in 40 countries for exchange, research, and dual degrees.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Programs Preview -->
+    <div class="py-24 bg-brand-50/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="reveal inline-block text-brand-600 font-semibold text-sm uppercase tracking-widest mb-4">Explore Programs</span>
+          <h2 class="reveal font-display text-4xl sm:text-5xl font-bold text-navy-900 mb-4" style="transition-delay:100ms">Featured Programs</h2>
+          <p class="reveal text-navy-500 text-lg max-w-2xl mx-auto" style="transition-delay:200ms">Discover our most sought-after programs designed to prepare you for the challenges of tomorrow.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+          <div class="reveal course-card bg-white rounded-2xl overflow-hidden shadow-sm border border-navy-100">
+            <div class="h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/engineering-lab/400/300.jpg" alt="Engineering" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Engineering</span>
+              <h3 class="font-display text-lg font-bold text-navy-900 mt-2">B.Tech Computer Science</h3>
+              <p class="text-navy-400 text-sm mt-2">4 Years · 240 Seats</p>
+              <div class="mt-4 flex items-center gap-2 text-brand-600 font-medium text-sm group cursor-pointer">
+                Learn more <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+          <div class="reveal course-card bg-white rounded-2xl overflow-hidden shadow-sm border border-navy-100">
+            <div class="h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/business-meeting/400/300.jpg" alt="Business" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-gold-600 uppercase tracking-wider">Business</span>
+              <h3 class="font-display text-lg font-bold text-navy-900 mt-2">MBA General Management</h3>
+              <p class="text-navy-400 text-sm mt-2">2 Years · 120 Seats</p>
+              <div class="mt-4 flex items-center gap-2 text-brand-600 font-medium text-sm group cursor-pointer">
+                Learn more <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+          <div class="reveal course-card bg-white rounded-2xl overflow-hidden shadow-sm border border-navy-100">
+            <div class="h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/medical-research/400/300.jpg" alt="Medicine" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-green-600 uppercase tracking-wider">Medicine</span>
+              <h3 class="font-display text-lg font-bold text-navy-900 mt-2">MBBS</h3>
+              <p class="text-navy-400 text-sm mt-2">5.5 Years · 150 Seats</p>
+              <div class="mt-4 flex items-center gap-2 text-brand-600 font-medium text-sm group cursor-pointer">
+                Learn more <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+          <div class="reveal course-card bg-white rounded-2xl overflow-hidden shadow-sm border border-navy-100">
+            <div class="h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/law-books/400/300.jpg" alt="Law" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Law</span>
+              <h3 class="font-display text-lg font-bold text-navy-900 mt-2">BA LLB (Hons)</h3>
+              <p class="text-navy-400 text-sm mt-2">5 Years · 80 Seats</p>
+              <div class="mt-4 flex items-center gap-2 text-brand-600 font-medium text-sm group cursor-pointer">
+                Learn more <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal text-center mt-12">
+          <a href="#courses" class="inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-brand-700 transition-colors">
+            View All Programs <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="reveal inline-block text-brand-600 font-semibold text-sm uppercase tracking-widest mb-4">Testimonials</span>
+          <h2 class="reveal font-display text-4xl sm:text-5xl font-bold text-navy-900" style="transition-delay:100ms">What Our Alumni Say</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 stagger-children">
+          <div class="reveal bg-navy-50 rounded-3xl p-8 relative">
+            <div class="absolute -top-3 left-8">
+              <div class="w-10 h-10 bg-gold-500 rounded-lg flex items-center justify-center">
+                <i data-lucide="quote" class="w-5 h-5 text-navy-900"></i>
+              </div>
+            </div>
+            <p class="text-navy-600 leading-relaxed mt-6 mb-8">"Crestwood gave me the foundation to think critically and lead with empathy. The research opportunities here are unparalleled — I published two papers before graduating."</p>
+            <div class="flex items-center gap-4">
+              <img src="https://picsum.photos/seed/alumni-1/80/80.jpg" class="w-12 h-12 rounded-full object-cover" alt="Alumni">
+              <div>
+                <div class="font-semibold text-navy-900">Dr. Sarah Mitchell</div>
+                <div class="text-sm text-navy-400">Class of 2018 · Neuroscientist, Harvard</div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal bg-navy-50 rounded-3xl p-8 relative">
+            <div class="absolute -top-3 left-8">
+              <div class="w-10 h-10 bg-gold-500 rounded-lg flex items-center justify-center">
+                <i data-lucide="quote" class="w-5 h-5 text-navy-900"></i>
+              </div>
+            </div>
+            <p class="text-navy-600 leading-relaxed mt-6 mb-8">"The MBA program at Crestwood was transformative. The case-study approach, industry mentorship, and global exchange prepared me for C-suite leadership."</p>
+            <div class="flex items-center gap-4">
+              <img src="https://picsum.photos/seed/alumni-2/80/80.jpg" class="w-12 h-12 rounded-full object-cover" alt="Alumni">
+              <div>
+                <div class="font-semibold text-navy-900">James Rodriguez</div>
+                <div class="text-sm text-navy-400">Class of 2015 · CEO, TechVenture Inc.</div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal bg-navy-50 rounded-3xl p-8 relative">
+            <div class="absolute -top-3 left-8">
+              <div class="w-10 h-10 bg-gold-500 rounded-lg flex items-center justify-center">
+                <i data-lucide="quote" class="w-5 h-5 text-navy-900"></i>
+              </div>
+            </div>
+            <p class="text-navy-600 leading-relaxed mt-6 mb-8">"From the robotics club to international competitions, Crestwood nurtured my passion for engineering. I built my first startup right out of the campus incubator."</p>
+            <div class="flex items-center gap-4">
+              <img src="https://picsum.photos/seed/alumni-3/80/80.jpg" class="w-12 h-12 rounded-full object-cover" alt="Alumni">
+              <div>
+                <div class="font-semibold text-navy-900">Priya Sharma</div>
+                <div class="text-sm text-navy-400">Class of 2020 · Founder, RoboNext</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="py-24 bg-navy-900 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-brand-500 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-gold-500 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+      </div>
+      <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <h2 class="reveal font-display text-4xl sm:text-5xl font-bold text-white mb-6">Ready to Write Your Story?</h2>
+        <p class="reveal text-navy-300 text-lg mb-10" style="transition-delay:100ms">Applications for Fall 2025 are now open. Take the first step toward a future without limits.</p>
+        <div class="reveal flex flex-wrap justify-center gap-4" style="transition-delay:200ms">
+          <a href="#admissions" class="inline-flex items-center gap-2 bg-gold-500 text-navy-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gold-400 transition-all duration-300 hover:scale-105">
+            Apply Now <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a href="#courses" class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all duration-300">
+            Explore Programs
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT PAGE ======================== -->
+  <section id="page-about" class="page-section">
+    <!-- About Hero -->
+    <div class="relative pt-32 pb-20 bg-navy-900 overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <img src="https://picsum.photos/seed/campus-aerial/1920/600.jpg" class="w-full h-full object-cover" alt="Campus">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-900/80 to-navy-900"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+        <span class="reveal inline-block text-gold-400 font-semibold text-sm uppercase tracking-widest mb-4">About Crestwood</span>
+        <h1 class="reveal font-display text-5xl sm:text-6xl font-bold text-white mb-6" style="transition-delay:100ms">A Legacy Built on<br>Knowledge & Character</h1>
+        <p class="reveal text-navy-300 text-lg max-w-2xl mx-auto" style="transition-delay:200ms">For over 130 years, Crestwood University has been a beacon of academic excellence, producing leaders who make a difference.</p>
+      </div>
+    </div>
+
+    <!-- Story Section -->
+    <div class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal-left">
+            <span class="text-brand-600 font-semibold text-sm uppercase tracking-widest">Our Story</span>
+            <h2 class="font-display text-4xl font-bold text-navy-900 mt-4 mb-6">Founded in 1892, Built for the Future</h2>
+            <p class="text-navy-500 leading-relaxed mb-6">Crestwood University was established by a group of visionary educators who believed that education should transcend boundaries. What began as a small college with 47 students has grown into one of the nation's most respected research universities.</p>
+            <p class="text-navy-500 leading-relaxed mb-8">Today, our 320-acre campus houses state-of-the-art facilities, 12 schools of study, and a vibrant community of scholars from 80+ countries. Our commitment to academic rigor, ethical leadership, and societal impact remains unwavering.</p>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="stat-card bg-navy-50 rounded-xl p-5 pl-7">
+                <div class="font-display text-3xl font-bold text-navy-900">1892</div>
+                <div class="text-navy-400 text-sm mt-1">Year Founded</div>
+              </div>
+              <div class="stat-card bg-navy-50 rounded-xl p-5 pl-7">
+                <div class="font-display text-3xl font-bold text-navy-900">320</div>
+                <div class="text-navy-400 text-sm mt-1">Acre Campus</div>
+              </div>
+              <div class="stat-card bg-navy-50 rounded-xl p-5 pl-7">
+                <div class="font-display text-3xl font-bold text-navy-900">12</div>
+                <div class="text-navy-400 text-sm mt-1">Schools of Study</div>
+              </div>
+              <div class="stat-card bg-navy-50 rounded-xl p-5 pl-7">
+                <div class="font-display text-3xl font-bold text-navy-900">80+</div>
+                <div class="text-navy-400 text-sm mt-1">Countries Represented</div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal-right">
+            <div class="relative">
+              <img src="https://picsum.photos/seed/historic-building/600/700.jpg" alt="Historic Building" class="rounded-3xl shadow-2xl w-full object-cover h-[500px]">
+              <div class="absolute -bottom-6 -left-6 bg-gold-500 text-navy-900 rounded-2xl p-6 shadow-xl">
+                <div class="font-display text-3xl font-bold">130+</div>
+                <div class="text-sm font-medium">Years of Excellence</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Vision Values -->
+    <div class="py-24 bg-navy-50/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="reveal inline-block text-brand-600 font-semibold text-sm uppercase tracking-widest mb-4">Our Pillars</span>
+          <h2 class="reveal font-display text-4xl sm:text-5xl font-bold text-navy-900" style="transition-delay:100ms">Mission, Vision & Values</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 stagger-children">
+          <div class="reveal bg-white rounded-3xl p-8 shadow-sm border border-navy-100">
+            <div class="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mb-6">
+              <i data-lucide="target" class="w-7 h-7 text-brand-600"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-4">Our Mission</h3>
+            <p class="text-navy-500 leading-relaxed">To advance knowledge through transformative education and groundbreaking research, nurturing ethical leaders who contribute meaningfully to a global society.</p>
+          </div>
+          <div class="reveal bg-white rounded-3xl p-8 shadow-sm border border-navy-100">
+            <div class="w-14 h-14 bg-gold-50 rounded-2xl flex items-center justify-center mb-6">
+              <i data-lucide="eye" class="w-7 h-7 text-gold-600"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-4">Our Vision</h3>
+            <p class="text-navy-500 leading-relaxed">To be a globally recognized university where innovation thrives, diversity is celebrated, and every student is empowered to reach their highest potential.</p>
+          </div>
+          <div class="reveal bg-white rounded-3xl p-8 shadow-sm border border-navy-100">
+            <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-6">
+              <i data-lucide="heart" class="w-7 h-7 text-green-600"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-4">Our Values</h3>
+            <p class="text-navy-500 leading-relaxed">Integrity in all endeavors, excellence as a habit, inclusivity as a principle, innovation as mindset, and service as responsibility.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leadership -->
+    <div class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="reveal inline-block text-brand-600 font-semibold text-sm uppercase tracking-widest mb-4">Leadership</span>
+          <h2 class="reveal font-display text-4xl sm:text-5xl font-bold text-navy-900" style="transition-delay:100ms">Meet Our Leadership</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children">
+          <div class="reveal text-center group">
+            <div class="relative mb-6 overflow-hidden rounded-2xl">
+              <img src="https://picsum.photos/seed/chancellor-face/400/500.jpg" alt="Chancellor" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </div>
+            <h4 class="font-display text-lg font-bold text-navy-900">Dr. Edward Thornton</h4>
+            <p class="text-brand-600 text-sm font-medium">Chancellor</p>
+          </div>
+          <div class="reveal text-center group">
+            <div class="relative mb-6 overflow-hidden rounded-2xl">
+              <img src="https://picsum.photos/seed/vice-chancellor/400/500.jpg" alt="Vice Chancellor" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </div>
+            <h4 class="font-display text-lg font-bold text-navy-900">Prof. Amelia Zhao</h4>
+            <p class="text-brand-600 text-sm font-medium">Vice Chancellor</p>
+          </div>
+          <div class="reveal text-center group">
+            <div class="relative mb-6 overflow-hidden rounded-2xl">
+              <img src="https://picsum.photos/seed/dean-academic/400/500.jpg" alt="Dean" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </div>
+            <h4 class="font-display text-lg font-bold text-navy-900">Dr. Robert Hayes</h4>
+            <p class="text-brand-600 text-sm font-medium">Dean, Academics</p>
+          </div>
+          <div class="reveal text-center group">
+            <div class="relative mb-6 overflow-hidden rounded-2xl">
+              <img src="https://picsum.photos/seed/dean-research/400/500.jpg" alt="Dean Research" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </div>
+            <h4 class="font-display text-lg font-bold text-navy-900">Dr. Meera Patel</h4>
+            <p class="text-brand-600 text-sm font-medium">Dean, Research</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accreditations -->
+    <div class="py-16 bg-navy-50/50 border-y border-navy-100">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-10">
+          <span class="reveal text-navy-400 font-semibold text-sm uppercase tracking-widest">Accredited & Recognized By</span>
+        </div>
+        <div class="reveal flex flex-wrap justify-center items-center gap-12 opacity-60">
+          <div class="text-center">
+            <div class="w-20 h-20 bg-white rounded-xl shadow-sm flex items-center justify-center mb-2">
+              <span class="font-display font-bold text-navy-800 text-xl">NAAC</span>
+            </div>
+            <span class="text-xs text-navy-400">A++ Grade</span>
+          </div>
+          <div class="text-center">
+            <div class="w-20 h-20 bg-white rounded-xl shadow-sm flex items-center justify-center mb-2">
+              <span class="font-display font-bold text-navy-800 text-xl">NIRF</span>
+            </div>
+            <span class="text-xs text-navy-400">Rank 12</span>
+          </div>
+          <div class="text-center">
+            <div class="w-20 h-20 bg-white rounded-xl shadow-sm flex items-center justify-center mb-2">
+              <span class="font-display font-bold text-navy-800 text-xl">NBA</span>
+            </div>
+            <span class="text-xs text-navy-400">Accredited</span>
+          </div>
+          <div class="text-center">
+            <div class="w-20 h-20 bg-white rounded-xl shadow-sm flex items-center justify-center mb-2">
+              <span class="font-display font-bold text-navy-800 text-lg">UGC</span>
+            </div>
+            <span class="text-xs text-navy-400">Recognized</span>
+          </div>
+          <div class="text-center">
+            <div class="w-20 h-20 bg-white rounded-xl shadow-sm flex items-center justify-center mb-2">
+              <span class="font-display font-bold text-navy-800 text-sm">QS</span>
+            </div>
+            <span class="text-xs text-navy-400">Top 200</span>
+          </div>
+          <div class="text-center">
+            <div class="w-20 h-20 bg-white rounded-xl shadow-sm flex items-center justify-center mb-2">
+              <span class="font-display font-bold text-navy-800 text-sm">THE</span>
+            </div>
+            <span class="text-xs text-navy-400">Top 250</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== COURSES PAGE ======================== -->
+  <section id="page-courses" class="page-section">
+    <!-- Courses Hero -->
+    <div class="relative pt-32 pb-20 bg-navy-900 overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <img src="https://picsum.photos/seed/library-study/1920/600.jpg" class="w-full h-full object-cover" alt="Library">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-900/80 to-navy-900"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+        <span class="reveal inline-block text-gold-400 font-semibold text-sm uppercase tracking-widest mb-4">Academic Programs</span>
+        <h1 class="reveal font-display text-5xl sm:text-6xl font-bold text-white mb-6" style="transition-delay:100ms">Explore Our Programs</h1>
+        <p class="reveal text-navy-300 text-lg max-w-2xl mx-auto" style="transition-delay:200ms">120+ undergraduate, postgraduate, and doctoral programs across 12 schools of study.</p>
+      </div>
+    </div>
+
+    <!-- Filter & Courses -->
+    <div class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <!-- Filters -->
+        <div class="reveal flex flex-wrap gap-3 mb-12 justify-center">
+          <button class="filter-btn active-filter px-5 py-2.5 rounded-full text-sm font-medium border border-navy-200" data-filter="all">All Programs</button>
+          <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-navy-200 text-navy-600 hover:border-brand-500 hover:text-brand-600" data-filter="engineering">Engineering</button>
+          <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-navy-200 text-navy-600 hover:border-brand-500 hover:text-brand-600" data-filter="business">Business</button>
+          <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-navy-200 text-navy-600 hover:border-brand-500 hover:text-brand-600" data-filter="science">Science</button>
+          <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-navy-200 text-navy-600 hover:border-brand-500 hover:text-brand-600" data-filter="arts">Arts & Humanities</button>
+          <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-navy-200 text-navy-600 hover:border-brand-500 hover:text-brand-600" data-filter="medicine">Medicine</button>
+          <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-navy-200 text-navy-600 hover:border-brand-500 hover:text-brand-600" data-filter="law">Law</button>
+        </div>
+
+        <!-- Course Grid -->
+        <div id="courseGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <!-- No results -->
+        <div id="noResults" class="hidden text-center py-16">
+          <i data-lucide="search-x" class="w-16 h-16 text-navy-200 mx-auto mb-4"></i>
+          <h3 class="font-display text-2xl font-bold text-navy-900 mb-2">No programs found</h3>
+          <p class="text-navy-400">Try selecting a different category.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scholarship Info -->
+    <div class="py-24 bg-brand-50/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal-right">
+            <img src="https://picsum.photos/seed/scholarship-students/600/500.jpg" alt="Scholarships" class="rounded-3xl shadow-xl w-full object-cover h-[450px]">
+          </div>
+          <div class="reveal-left">
+            <span class="text-brand-600 font-semibold text-sm uppercase tracking-widest">Financial Aid</span>
+            <h2 class="font-display text-4xl font-bold text-navy-900 mt-4 mb-6">Scholarships That Open Doors</h2>
+            <p class="text-navy-500 leading-relaxed mb-8">We believe financial constraints should never be a barrier to quality education. Crestwood offers over ₹50 Crores in scholarships annually.</p>
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 bg-white rounded-xl p-5 border border-navy-100">
+                <div class="w-10 h-10 bg-gold-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="trophy" class="w-5 h-5 text-gold-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-navy-900">Merit Scholarship</h4>
+                  <p class="text-sm text-navy-400 mt-1">Up to 100% tuition waiver for top scorers</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 bg-white rounded-xl p-5 border border-navy-100">
+                <div class="w-10 h-10 bg-brand-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="hand-heart" class="w-5 h-5 text-brand-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-navy-900">Need-Based Aid</h4>
+                  <p class="text-sm text-navy-400 mt-1">Financial support for families with income below ₹8L/year</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 bg-white rounded-xl p-5 border border-navy-100">
+                <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="medal" class="w-5 h-5 text-green-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-navy-900">Sports Excellence</h4>
+                  <p class="text-sm text-navy-400 mt-1">For national/international level athletes</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ADMISSIONS PAGE ======================== -->
+  <section id="page-admissions" class="page-section">
+    <!-- Admissions Hero -->
+    <div class="relative pt-32 pb-20 bg-navy-900 overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <img src="https://picsum.photos/seed/campus-students/1920/600.jpg" class="w-full h-full object-cover" alt="Campus">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-900/80 to-navy-900"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+        <span class="reveal inline-block text-gold-400 font-semibold text-sm uppercase tracking-widest mb-4">Admissions 2025-26</span>
+        <h1 class="reveal font-display text-5xl sm:text-6xl font-bold text-white mb-6" style="transition-delay:100ms">Begin Your Application</h1>
+        <p class="reveal text-navy-300 text-lg max-w-2xl mx-auto" style="transition-delay:200ms">Follow the steps below to complete your application. Our admissions team is here to guide you every step of the way.</p>
+      </div>
+    </div>
+
+    <!-- Admission Steps -->
+    <div class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children">
+          <div class="reveal text-center relative">
+            <div class="w-16 h-16 bg-brand-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-display font-bold">1</div>
+            <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Check Eligibility</h3>
+            <p class="text-navy-400 text-sm">Review program-specific requirements and minimum scores.</p>
+            <div class="hidden lg:block absolute top-8 left-[60%] w-[80%] border-t-2 border-dashed border-navy-200"></div>
+          </div>
+          <div class="reveal text-center relative">
+            <div class="w-16 h-16 bg-brand-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-display font-bold">2</div>
+            <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Submit Application</h3>
+            <p class="text-navy-400 text-sm">Fill the online form with your academic and personal details.</p>
+            <div class="hidden lg:block absolute top-8 left-[60%] w-[80%] border-t-2 border-dashed border-navy-200"></div>
+          </div>
+          <div class="reveal text-center relative">
+            <div class="w-16 h-16 bg-brand-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-display font-bold">3</div>
+            <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Entrance Exam</h3>
+            <p class="text-navy-400 text-sm">Appear for CUEE (Crestwood University Entrance Exam).</p>
+            <div class="hidden lg:block absolute top-8 left-[60%] w-[80%] border-t-2 border-dashed border-navy-200"></div>
+          </div>
+          <div class="reveal text-center">
+            <div class="w-16 h-16 bg-gold-500 text-navy-900 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl font-display font-bold">4</div>
+            <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Get Admitted</h3>
+            <p class="text-navy-400 text-sm">Receive your offer letter and complete enrollment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Form -->
+    <div class="py-24 bg-navy-50/50">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <span class="reveal inline-block text-brand-600 font-semibold text-sm uppercase tracking-widest mb-4">Online Application</span>
+          <h2 class="reveal font-display text-4xl font-bold text-navy-900" style="transition-delay:100ms">Application Form</h2>
+        </div>
+        <form id="admissionForm" class="reveal bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-navy-100" style="transition-delay:200ms" novalidate>
+          <!-- Personal Info -->
+          <div class="mb-10">
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+              <span class="w-8 h-8 bg-brand-100 rounded-lg flex items-center justify-center text-brand-600 text-sm font-bold">1</span>
+              Personal Information
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">First Name <span class="text-red-500">*</span></label>
+                <input type="text" name="firstName" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300" placeholder="Enter first name" required>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Last Name <span class="text-red-500">*</span></label>
+                <input type="text" name="lastName" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300" placeholder="Enter last name" required>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Email Address <span class="text-red-500">*</span></label>
+                <input type="email" name="email" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300" placeholder="your@email.com" required>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Phone Number <span class="text-red-500">*</span></label>
+                <input type="tel" name="phone" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300" placeholder="+91 98765 43210" required>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Date of Birth <span class="text-red-500">*</span></label>
+                <input type="date" name="dob" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900" required>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Gender <span class="text-red-500">*</span></label>
+                <select name="gender" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 bg-white" required>
+                  <option value="">Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer-not">Prefer not to say</option>
+                </select>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Info -->
+          <div class="mb-10">
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+              <span class="w-8 h-8 bg-brand-100 rounded-lg flex items-center justify-center text-brand-600 text-sm font-bold">2</span>
+              Academic Details
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Program Applying For <span class="text-red-500">*</span></label>
+                <select name="program" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 bg-white" required>
+                  <option value="">Select program</option>
+                  <option value="btech-cs">B.Tech Computer Science</option>
+                  <option value="btech-ee">B.Tech Electrical Engineering</option>
+                  <option value="btech-me">B.Tech Mechanical Engineering</option>
+                  <option value="mba">MBA General Management</option>
+                  <option value="mba-finance">MBA Finance</option>
+                  <option value="bba">BBA</option>
+                  <option value="bsc-physics">B.Sc Physics</option>
+                  <option value="bsc-chemistry">B.Sc Chemistry</option>
+                  <option value="bsc-maths">B.Sc Mathematics</option>
+                  <option value="ba-english">BA English Literature</option>
+                  <option value="ba-history">BA History</option>
+                  <option value="mbbs">MBBS</option>
+                  <option value="bds">BDS</option>
+                  <option value="llb">BA LLB (Hons)</option>
+                  <option value="llm">LLM</option>
+                </select>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Previous Qualification <span class="text-red-500">*</span></label>
+                <select name="qualification" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 bg-white" required>
+                  <option value="">Select qualification</option>
+                  <option value="high-school">High School (10+2)</option>
+                  <option value="diploma">Diploma</option>
+                  <option value="bachelors">Bachelor's Degree</option>
+                  <option value="masters">Master's Degree</option>
+                </select>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">GPA / Percentage <span class="text-red-500">*</span></label>
+                <input type="text" name="gpa" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300" placeholder="e.g., 8.5 or 85%" required>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">University/Board <span class="text-red-500">*</span></label>
+                <input type="text" name="board" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300" placeholder="e.g., CBSE, State Board" required>
+                <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Info -->
+          <div class="mb-10">
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-6 flex items-center gap-3">
+              <span class="w-8 h-8 bg-brand-100 rounded-lg flex items-center justify-center text-brand-600 text-sm font-bold">3</span>
+              Additional Information
+            </h3>
+            <div class="space-y-5">
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Address</label>
+                <textarea name="address" rows="3" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300 resize-none" placeholder="Full postal address"></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-navy-700 mb-2">Statement of Purpose</label>
+                <textarea name="sop" rows="4" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300 resize-none" placeholder="Tell us why you want to join Crestwood University (max 500 words)"></textarea>
+                <p class="text-xs text-navy-400 mt-1"><span id="sopCount">0</span>/500 words</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <input type="checkbox" name="terms" id="terms" class="mt-1 w-4 h-4 accent-brand-600" required>
+                <label for="terms" class="text-sm text-navy-600">I confirm that all the information provided is accurate and I agree to the <a href="#" class="text-brand-600 underline">terms and conditions</a> of Crestwood University. <span class="text-red-500">*</span></label>
+              </div>
+              <p id="termsError" class="text-red-500 text-xs hidden -mt-3"></p>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button type="submit" id="submitBtn" class="inline-flex items-center justify-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-brand-700 transition-all duration-300 hover:shadow-lg hover:shadow-brand-600/25">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              Submit Application
+            </button>
+            <button type="reset" class="inline-flex items-center justify-center gap-2 bg-navy-100 text-navy-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-navy-200 transition-colors duration-300">
+              <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+              Reset Form
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Important Dates -->
+    <div class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <span class="reveal inline-block text-brand-600 font-semibold text-sm uppercase tracking-widest mb-4">Mark Your Calendar</span>
+          <h2 class="reveal font-display text-4xl font-bold text-navy-900" style="transition-delay:100ms">Important Dates</h2>
+        </div>
+        <div class="space-y-4 stagger-children">
+          <div class="reveal flex items-center gap-6 bg-navy-50 rounded-2xl p-6">
+            <div class="shrink-0 w-20 h-20 bg-brand-600 rounded-xl flex flex-col items-center justify-center text-white">
+              <span class="text-xs font-medium uppercase">Mar</span>
+              <span class="text-2xl font-display font-bold leading-none">01</span>
+            </div>
+            <div>
+              <h4 class="font-semibold text-navy-900">Application Portal Opens</h4>
+              <p class="text-sm text-navy-400 mt-1">Online applications become available for all programs</p>
+            </div>
+          </div>
+          <div class="reveal flex items-center gap-6 bg-navy-50 rounded-2xl p-6">
+            <div class="shrink-0 w-20 h-20 bg-brand-500 rounded-xl flex flex-col items-center justify-center text-white">
+              <span class="text-xs font-medium uppercase">Apr</span>
+              <span class="text-2xl font-display font-bold leading-none">30</span>
+            </div>
+            <div>
+              <h4 class="font-semibold text-navy-900">Application Deadline</h4>
+              <p class="text-sm text-navy-400 mt-1">Last date to submit completed applications</p>
+            </div>
+          </div>
+          <div class="reveal flex items-center gap-6 bg-navy-50 rounded-2xl p-6">
+            <div class="shrink-0 w-20 h-20 bg-brand-400 rounded-xl flex flex-col items-center justify-center text-white">
+              <span class="text-xs font-medium uppercase">May</span>
+              <span class="text-2xl font-display font-bold leading-none">15</span>
+            </div>
+            <div>
+              <h4 class="font-semibold text-navy-900">CUEE Entrance Exam</h4>
+              <p class="text-sm text-navy-400 mt-1">Crestwood University Entrance Examination</p>
+            </div>
+          </div>
+          <div class="reveal flex items-center gap-6 bg-gold-50 rounded-2xl p-6 border border-gold-200">
+            <div class="shrink-0 w-20 h-20 bg-gold-500 rounded-xl flex flex-col items-center justify-center text-navy-900">
+              <span class="text-xs font-medium uppercase">Jun</span>
+              <span class="text-2xl font-display font-bold leading-none">01</span>
+            </div>
+            <div>
+              <h4 class="font-semibold text-navy-900">Results & Offer Letters</h4>
+              <p class="text-sm text-navy-400 mt-1">Results declared and offer letters dispatched</p>
+            </div>
+          </div>
+          <div class="reveal flex items-center gap-6 bg-navy-50 rounded-2xl p-6">
+            <div class="shrink-0 w-20 h-20 bg-green-500 rounded-xl flex flex-col items-center justify-center text-white">
+              <span class="text-xs font-medium uppercase">Jul</span>
+              <span class="text-2xl font-display font-bold leading-none">15</span>
+            </div>
+            <div>
+              <h4 class="font-semibold text-navy-900">Classes Begin</h4>
+              <p class="text-sm text-navy-400 mt-1">Orientation week followed by regular classes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CONTACT PAGE ======================== -->
+  <section id="page-contact" class="page-section">
+    <!-- Contact Hero -->
+    <div class="relative pt-32 pb-20 bg-navy-900 overflow-hidden">
+      <div class="absolute inset-0 opacity-20">
+        <img src="https://picsum.photos/seed/campus-gate/1920/600.jpg" class="w-full h-full object-cover" alt="Campus Gate">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-900/80 to-navy-900"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+        <span class="reveal inline-block text-gold-400 font-semibold text-sm uppercase tracking-widest mb-4">Get In Touch</span>
+        <h1 class="reveal font-display text-5xl sm:text-6xl font-bold text-white mb-6" style="transition-delay:100ms">Contact Us</h1>
+        <p class="reveal text-navy-300 text-lg max-w-2xl mx-auto" style="transition-delay:200ms">Have questions? We'd love to hear from you. Reach out through any of the channels below.</p>
+      </div>
+    </div>
+
+    <!-- Contact Cards -->
+    <div class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+          <div class="reveal bg-navy-50 rounded-2xl p-6 text-center hover:bg-navy-900 group transition-all duration-500">
+            <div class="w-14 h-14 bg-brand-100 group-hover:bg-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-500">
+              <i data-lucide="map-pin" class="w-6 h-6 text-brand-600 group-hover:text-white transition-colors duration-500"></i>
+            </div>
+            <h4 class="font-semibold text-navy-900 group-hover:text-white mb-2 transition-colors">Address</h4>
+            <p class="text-navy-400 group-hover:text-navy-300 text-sm transition-colors">1234 University Avenue<br>Academic City, AC 567890</p>
+          </div>
+          <div class="reveal bg-navy-50 rounded-2xl p-6 text-center hover:bg-navy-900 group transition-all duration-500">
+            <div class="w-14 h-14 bg-brand-100 group-hover:bg-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-500">
+              <i data-lucide="phone" class="w-6 h-6 text-brand-600 group-hover:text-white transition-colors duration-500"></i>
+            </div>
+            <h4 class="font-semibold text-navy-900 group-hover:text-white mb-2 transition-colors">Phone</h4>
+            <p class="text-navy-400 group-hover:text-navy-300 text-sm transition-colors">+91 1800 123 4567<br>+91 98765 43210</p>
+          </div>
+          <div class="reveal bg-navy-50 rounded-2xl p-6 text-center hover:bg-navy-900 group transition-all duration-500">
+            <div class="w-14 h-14 bg-brand-100 group-hover:bg-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-500">
+              <i data-lucide="mail" class="w-6 h-6 text-brand-600 group-hover:text-white transition-colors duration-500"></i>
+            </div>
+            <h4 class="font-semibold text-navy-900 group-hover:text-white mb-2 transition-colors">Email</h4>
+            <p class="text-navy-400 group-hover:text-navy-300 text-sm transition-colors">admissions@crestwood.edu<br>info@crestwood.edu</p>
+          </div>
+          <div class="reveal bg-navy-50 rounded-2xl p-6 text-center hover:bg-navy-900 group transition-all duration-500">
+            <div class="w-14 h-14 bg-brand-100 group-hover:bg-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors duration-500">
+              <i data-lucide="clock" class="w-6 h-6 text-brand-600 group-hover:text-white transition-colors duration-500"></i>
+            </div>
+            <h4 class="font-semibold text-navy-900 group-hover:text-white mb-2 transition-colors">Office Hours</h4>
+            <p class="text-navy-400 group-hover:text-navy-300 text-sm transition-colors">Mon - Fri: 9 AM - 5 PM<br>Sat: 9 AM - 1 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map + Contact Form -->
+    <div class="py-24 bg-navy-50/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12">
+          <!-- Map -->
+          <div class="reveal-left">
+            <div class="rounded-3xl overflow-hidden shadow-xl h-[500px] border border-navy-100">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.835434509374!2d144.9537353!3d-37.8162791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0x5045675218ce6e0!2sMelbourne%20CBD!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" class="w-full h-full">
+              </iframe>
+            </div>
+            <div class="mt-6 flex gap-4">
+              <a href="#" class="flex-1 bg-white rounded-xl p-4 border border-navy-100 flex items-center gap-3 hover:shadow-md transition-shadow">
+                <i data-lucide="navigation" class="w-5 h-5 text-brand-600 shrink-0"></i>
+                <div>
+                  <div class="font-semibold text-navy-900 text-sm">Get Directions</div>
+                  <div class="text-xs text-navy-400">Open in Google Maps</div>
+                </div>
+              </a>
+              <a href="#" class="flex-1 bg-white rounded-xl p-4 border border-navy-100 flex items-center gap-3 hover:shadow-md transition-shadow">
+                <i data-lucide="download" class="w-5 h-5 text-brand-600 shrink-0"></i>
+                <div>
+                  <div class="font-semibold text-navy-900 text-sm">Campus Map</div>
+                  <div class="text-xs text-navy-400">Download PDF</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="reveal-right">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-navy-100">
+              <h3 class="font-display text-2xl font-bold text-navy-900 mb-2">Send Us a Message</h3>
+              <p class="text-navy-400 text-sm mb-8">Fill out the form below and we'll get back to you within 24 hours.</p>
+              <form id="contactForm" novalidate>
+                <div class="space-y-5">
+                  <div>
+                    <label class="block text-sm font-medium text-navy-700 mb-2">Full Name <span class="text-red-500">*</span></label>
+                    <input type="text" name="contactName" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300" placeholder="Your full name" required>
+                    <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-navy-700 mb-2">Email <span class="text-red-500">*</span></label>
+                    <input type="email" name="contactEmail" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300" placeholder="your@email.com" required>
+                    <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-navy-700 mb-2">Subject <span class="text-red-500">*</span></label>
+                    <select name="contactSubject" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 bg-white" required>
+                      <option value="">Select a subject</option>
+                      <option value="admissions">Admissions Inquiry</option>
+                      <option value="academics">Academic Programs</option>
+                      <option value="scholarships">Scholarships & Financial Aid</option>
+                      <option value="campus">Campus Visit</option>
+                      <option value="general">General Inquiry</option>
+                      <option value="complaint">Complaint</option>
+                    </select>
+                    <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-navy-700 mb-2">Message <span class="text-red-500">*</span></label>
+                    <textarea name="contactMessage" rows="5" class="form-input w-full px-4 py-3 rounded-xl border border-navy-200 text-navy-900 placeholder-navy-300 resize-none" placeholder="How can we help you?" required></textarea>
+                    <p class="error-msg text-red-500 text-xs mt-1 hidden"></p>
+                  </div>
+                  <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-brand-700 transition-all duration-300 hover:shadow-lg hover:shadow-brand-600/25">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    Send Message
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="py-24 bg-white">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="reveal inline-block text-brand-600 font-semibold text-sm uppercase tracking-widest mb-4">FAQ</span>
+          <h2 class="reveal font-display text-4xl font-bold text-navy-900" style="transition-delay:100ms">Frequently Asked Questions</h2>
+        </div>
+        <div class="space-y-4 stagger-children" id="faqContainer">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="bg-navy-900 pt-20 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-gold-500 rounded-lg flex items-center justify-center">
+              <span class="font-display font-bold text-navy-900 text-lg">C</span>
+            </div>
+            <div>
+              <span class="font-display font-bold text-lg text-white leading-none block">Crestwood</span>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-navy-400">University</span>
+            </div>
+          </div>
+          <p class="text-navy-400 text-sm leading-relaxed mb-6">Shaping minds, building futures. A legacy of 130+ years of academic excellence and societal impact.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 bg-navy-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-colors">
+              <i data-lucide="facebook" class="w-4 h-4 text-navy-300 hover:text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-navy-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-colors">
+              <i data-lucide="twitter" class="w-4 h-4 text-navy-300 hover:text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-navy-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4 text-navy-300 hover:text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-navy-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-colors">
+              <i data-lucide="linkedin" class="w-4 h-4 text-navy-300 hover:text-white"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-navy-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-colors">
+              <i data-lucide="youtube" class="w-4 h-4 text-navy-300 hover:text-white"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display font-bold text-white mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="text-navy-400 hover:text-white text-sm transition-colors">About Us</a></li>
+            <li><a href="#courses" class="text-navy-400 hover:text-white text-sm transition-colors">Programs</a></li>
+            <li><a href="#admissions" class="text-navy-400 hover:text-white text-sm transition-colors">Admissions</a></li>
+            <li><a href="#contact" class="text-navy-400 hover:text-white text-sm transition-colors">Contact</a></li>
+            <li><a href="#" class="text-navy-400 hover:text-white text-sm transition-colors">Placements</a></li>
+            <li><a href="#" class="text-navy-400 hover:text-white text-sm transition-colors">Research</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h4 class="font-display font-bold text-white mb-6">Resources</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-navy-400 hover:text-white text-sm transition-colors">Student Portal</a></li>
+            <li><a href="#" class="text-navy-400 hover:text-white text-sm transition-colors">Library</a></li>
+            <li><a href="#" class="text-navy-400 hover:text-white text-sm transition-colors">Events Calendar</a></li>
+            <li><a href="#" class="text-navy-400 hover:text-white text-sm transition-colors">Career Services</a></li>
+            <li><a href="#" class="text-navy-400 hover:text-white text-sm transition-colors">Alumni Network</a></li>
+            <li><a href="#" class="text-navy-400 hover:text-white text-sm transition-colors">Anti-Ragging Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-display font-bold text-white mb-6">Stay Updated</h4>
+          <p class="text-navy-400 text-sm mb-4">Subscribe to our newsletter for the latest news and updates.</p>
+          <form id="newsletterForm" class="space-y-3">
+            <input type="email" placeholder="Enter your email" class="w-full px-4 py-3 rounded-xl bg-navy-800 border border-navy-700 text-white placeholder-navy-500 text-sm focus:border-brand-500 focus:outline-none transition-colors" required>
+            <button type="submit" class="w-full bg-gold-500 text-navy-900 py-3 rounded-xl font-semibold text-sm hover:bg-gold-400 transition-colors">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-navy-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-navy-500 text-sm">© 2025 Crestwood University. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-navy-500 hover:text-navy-300 text-sm transition-colors">Privacy Policy</a>
+          <a href="#" class="text-navy-500 hover:text-navy-300 text-sm transition-colors">Terms of Use</a>
+          <a href="#" class="text-navy-500 hover:text-navy-300 text-sm transition-colors">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-brand-600 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 translate-y-4 transition-all duration-300 hover:bg-brand-700 hover:scale-110 z-40 pointer-events-none">
+    <i data-lucide="chevron-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- ======================== SCRIPTS ======================== -->
+  <script>
+    // ========== MODULE: Router ==========
+    const Router = {
+      pages: ['home', 'about', 'courses', 'admissions', 'contact'],
+      currentPage: 'home',
+
+      init() {
+        window.addEventListener('hashchange', () => this.navigate());
+        this.navigate();
+      },
+
+      navigate() {
+        const hash = window.location.hash.replace('#', '') || 'home';
+        if (!this.pages.includes(hash)) return;
+
+        this.currentPage = hash;
+
+        // Hide all pages
+        document.querySelectorAll('.page-section').forEach(p => {
+          p.classList.remove('active-page');
+        });
+
+        // Show target page
+        const target = document.getElementById(`page-${hash}`);
+        if (target) {
+          // Small delay for transition effect
+          setTimeout(() => {
+            target.classList.add('active-page');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            // Re-trigger scroll reveals for new page
+            setTimeout(() => ScrollReveal.check(), 100);
+            // Re-init counters if home page
+            if (hash === 'home') setTimeout(() => CounterAnimator.init(), 300);
+          }, 50);
+        }
+
+        // Update nav active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active-link');
+          if (link.dataset.page === hash) link.classList.add('active-link');
+        });
+      }
+    };
+
+    // ========== MODULE: Navbar Scroll Effect ==========
+    const NavbarEffect = {
+      init() {
+        const navbar = document.getElementById('navbar');
+        const ticker = document.querySelector('.ticker-wrap');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+          const scrollY = window.scrollY;
+
+          if (scrollY > 60) {
+            navbar.classList.add('navbar-scrolled');
+            navbar.style.top = '0';
+            if (ticker) ticker.style.marginTop = '0';
+          } else {
+            navbar.classList.remove('navbar-scrolled');
+            navbar.style.top = '2rem';
+            if (ticker) ticker.style.marginTop = '0';
+          }
+
+          // Back to top button
+          const btn = document.getElementById('backToTop');
+          if (scrollY > 600) {
+            btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            btn.classList.add('opacity-100', 'translate-y-0');
+          } else {
+            btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            btn.classList.remove('opacity-100', 'translate-y-0');
+          }
+
+          lastScroll = scrollY;
+        });
+      }
+    };
+
+    // ========== MODULE: Mobile Menu ==========
+    const MobileMenu = {
+      init() {
+        const menu = document.getElementById('mobileMenu');
+        const openBtn = document.getElementById('mobileToggle');
+        const closeBtn = document.getElementById('mobileClose');
+
+        openBtn.addEventListener('click', () => menu.classList.add('open'));
+        closeBtn.addEventListener('click', () => menu.classList.remove('open'));
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => menu.classList.remove('open'));
+        });
+      }
+    };
+
+    // ========== MODULE: Scroll Reveal ==========
+    const ScrollReveal = {
+      init() {
+        window.addEventListener('scroll', () => this.check());
+        this.check();
+      },
+
+      check() {
+        const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        const windowHeight = window.innerHeight;
+
+        reveals.forEach(el => {
+          const top = el.getBoundingClientRect().top;
+          if (top < windowHeight - 80) {
+            el.classList.add('active');
+          }
+        });
+      }
+    };
+
+    // ========== MODULE: Counter Animator ==========
+    const CounterAnimator = {
+      init() {
+        const counters = document.querySelectorAll('[data-counter]');
+        counters.forEach(counter => {
+          const target = parseInt(counter.dataset.counter);
+          const suffix = counter.dataset.suffix || '';
+          const duration = 2000;
+          const start = performance.now();
+          counter.textContent = `0${suffix}`;
+
+          const animate = (now) => {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(eased * target);
+
+            if (target >= 1000) {
+              counter.textContent = current.toLocaleString() + suffix;
+            } else {
+              counter.textContent = current + suffix;
+            }
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            }
+          };
+          requestAnimationFrame(animate);
+        });
+      }
+    };
+
+    // ========== MODULE: Course Renderer ==========
+    const CourseRenderer = {
+      courses: [
+        { name: 'B.Tech Computer Science', category: 'engineering', duration: '4 Years', seats: 240, fee: '₹2.5L/yr', icon: 'cpu', color: 'brand', image: 'cs-lab-modern' },
+        { name: 'B.Tech Electrical Engineering', category: 'engineering', duration: '4 Years', seats: 120, fee: '₹2.2L/yr', icon: 'zap', color: 'brand', image: 'electrical-lab' },
+        { name: 'B.Tech Mechanical Engineering', category: 'engineering', duration: '4 Years', seats: 120, fee: '₹2.2L/yr', icon: 'cog', color: 'brand', image: 'mechanical-workshop' },
+        { name: 'B.Tech Civil Engineering', category: 'engineering', duration: '4 Years', seats: 60, fee: '₹2L/yr', icon: 'building', color: 'brand', image: 'civil-construction' },
+        { name: 'MBA General Management', category: 'business', duration: '2 Years', seats: 120, fee: '₹4L/yr', icon: 'briefcase', color: 'gold', image: 'mba-class' },
+        { name: 'MBA Finance & Analytics', category: 'business', duration: '2 Years', seats: 60, fee: '₹4.5L/yr', icon: 'trending-up', color: 'gold', image: 'finance-analytics' },
+        { name: 'BBA', category: 'business', duration: '3 Years', seats: 180, fee: '₹1.5L/yr', icon: 'bar-chart-3', color: 'gold', image: 'bba-students' },
+        { name: 'B.Sc Physics (Hons)', category: 'science', duration: '3 Years', seats: 60, fee: '₹80K/yr', icon: 'atom', color: 'green', image: 'physics-lab' },
+        { name: 'B.Sc Chemistry (Hons)', category: 'science', duration: '3 Years', seats: 60, fee: '₹80K/yr', icon: 'flask-conical', color: 'green', image: 'chemistry-research' },
+        { name: 'B.Sc Mathematics', category: 'science', duration: '3 Years', seats: 60, fee: '₹75K/yr', icon: 'sigma', color: 'green', image: 'maths-class' },
+        { name: 'M.Sc Data Science', category: 'science', duration: '2 Years', seats: 40, fee: '₹1.5L/yr', icon: 'database', color: 'green', image: 'data-science' },
+        { name: 'BA English Literature', category: 'arts', duration: '3 Years', seats: 80, fee: '₹60K/yr', icon: 'book-open', color: 'purple', image: 'english-literature' },
+        { name: 'BA History', category: 'arts', duration: '3 Years', seats: 60, fee: '₹55K/yr', icon: 'landmark', color: 'purple', image: 'history-study' },
+        { name: 'BA Psychology', category: 'arts', duration: '3 Years', seats: 80, fee: '₹70K/yr', icon: 'brain', color: 'purple', image: 'psychology-class' },
+        { name: 'MBBS', category: 'medicine', duration: '5.5 Years', seats: 150, fee: '₹10L/yr', icon: 'stethoscope', color: 'red', image: 'medical-college' },
+        { name: 'BDS', category: 'medicine', duration: '5 Years', seats: 60, fee: '₹6L/yr', icon: 'smile', color: 'red', image: 'dental-clinic' },
+        { name: 'B.Pharm', category: 'medicine', duration: '4 Years', seats: 80, fee: '₹2L/yr', icon: 'pill', color: 'red', image: 'pharmacy-lab' },
+        { name: 'BA LLB (Hons)', category: 'law', duration: '5 Years', seats: 80, fee: '₹1.8L/yr', icon: 'scale', color: 'amber', image: 'law-courtroom' },
+        { name: 'LLM Corporate Law', category: 'law', duration: '2 Years', seats: 40, fee: '₹2L/yr', icon: 'gavel', color: 'amber', image: 'corporate-law' },
+      ],
+
+      colorMap: {
+        brand: { bg: 'bg-brand-50', text: 'text-brand-600', border: 'border-brand-200' },
+        gold: { bg: 'bg-gold-50', text: 'text-gold-600', border: 'border-gold-200' },
+        green: { bg: 'bg-green-50', text: 'text-green-600', border: 'border-green-200' },
+        purple: { bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-200' },
+        red: { bg: 'bg-red-50', text: 'text-red-600', border: 'border-red-200' },
+        amber: { bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-200' },
+      },
+
+      init() {
+        this.render('all');
+        this.bindFilters();
+      },
+
+      render(filter) {
+        const grid = document.getElementById('courseGrid');
+        const noResults = document.getElementById('noResults');
+        const filtered = filter === 'all' ? this.courses : this.courses.filter(c => c.category === filter);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          noResults.classList.remove('hidden');
+          lucide.createIcons();
+          return;
+        }
+
+        noResults.classList.add('hidden');
+        grid.innerHTML = filtered.map(course => {
+          const cm = this.colorMap[course.color];
+          return `
+            <div class="reveal course-card bg-white rounded-2xl overflow-hidden shadow-sm border border-navy-100" data-category="${course.category}">
+              <div class="h-44 overflow-hidden relative">
+                <img src="https://picsum.photos/seed/${course.image}/600/350.jpg" alt="${course.name}" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700" loading="lazy">
+                <div class="absolute top-4 left-4">
+                  <span class="inline-flex items-center gap-1.5 ${cm.bg} ${cm.text} px-3 py-1 rounded-full text-xs font-semibold capitalize">
+                    <i data-lucide="${course.icon}" class="w-3 h-3"></i>
+                    ${course.category}
+                  </span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-lg font-bold text-navy-900 mb-3">${course.name}</h3>
+                <div class="space-y-2 text-sm text-navy-500">
+                  <div class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-navy-300"></i>${course.duration}</div>
+                  <div class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-navy-300"></i>${course.seats} Seats Available</div>
+                  <div class="flex items-center gap-2"><i data-lucide="indian-rupee" class="w-4 h-4 text-navy-300"></i>${course.fee}</div>
+                </div>
+                <a href="#admissions" class="mt-5 flex items-center justify-center gap-2 w-full bg-navy-50 hover:bg-brand-600 text-navy-700 hover:text-white py-2.5 rounded-xl font-medium text-sm transition-all duration-300">
+                  Apply Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+        setTimeout(() => ScrollReveal.check(), 50);
+      },
+
+      bindFilters() {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter'));
+            btn.classList.add('active-filter');
+            this.render(btn.dataset.filter);
+          });
+        });
+      }
+    };
+
+    // ========== MODULE: Form Validator ==========
+    const FormValidator = {
+      rules: {
+        firstName: { required: true, minLength: 2, message: 'First name is required (min 2 characters)' },
+        lastName: { required: true, minLength: 2, message: 'Last name is required (min 2 characters)' },
+        email: { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Please enter a valid email address' },
+        phone: { required: true, pattern: /^[\+]?[\d\s\-]{10,15}$/, message: 'Please enter a valid phone number' },
+        dob: { required: true, message: 'Date of birth is required' },
+        gender: { required: true, message: 'Please select your gender' },
+        program: { required: true, message: 'Please select a program' },
+        qualification: { required: true, message: 'Please select your qualification' },
+        gpa: { required: true, pattern: /^[\d.]+%?$|^[\d.]+\/10$/, message: 'Please enter a valid GPA or percentage' },
+        board: { required: true, minLength: 2, message: 'Please enter your university/board' },
+      },
+
+      validateField(name, value) {
+        const rule = this.rules[name];
+        if (!rule) return true;
+
+        if (rule.required && !value.trim()) return rule.message;
+        if (rule.minLength && value.trim().length < rule.minLength) return rule.message;
+        if (rule.pattern && !rule.pattern.test(value.trim())) return rule.message;
+        return true;
+      },
+
+      showFieldError(input, message) {
+        const errorEl = input.parentElement.querySelector('.error-msg');
+        input.classList.add('error');
+        input.classList.remove('success');
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        }
+      },
+
+      showFieldSuccess(input) {
+        const errorEl = input.parentElement.querySelector('.error-msg');
+        input.classList.remove('error');
+        input.classList.add('success');
+        if (errorEl) {
+          errorEl.classList.add('hidden');
+        }
+      },
+
+      validateForm(formId) {
+        const form = document.getElementById(formId);
+        const inputs = form.querySelectorAll('[required]');
+        let isValid = true;
+
+        inputs.forEach(input => {
+          const name = input.name;
+          const value = input.value;
+          const result = this.validateField(name, value);
+
+          if (result !== true) {
+            this.showFieldError(input, result);
+            isValid = false;
+          } else {
+            this.showFieldSuccess(input);
+          }
+        });
+
+        return isValid;
+      }
+    };
+
+    // ========== MODULE: Admission Form Handler ==========
+    const AdmissionForm = {
+      init() {
+        const form = document.getElementById('admissionForm');
+        const sopTextarea = form.querySelector('[name="sop"]');
+        const sopCount = document.getElementById('sopCount');
+
+        // SOP word count
+        if (sopTextarea && sopCount) {
+          sopTextarea.addEventListener('input', () => {
+            const words = sopTextarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+            sopCount.textContent = words;
+            if (words > 500) {
+              sopCount.classList.add('text-red-500');
+            } else {
+              sopCount.classList.remove('text-red-500');
+            }
+          });
+        }
+
+        // Real-time validation on blur
+        form.querySelectorAll('.form-input[required]').forEach(input => {
+          input.addEventListener('blur', () => {
+            const result = FormValidator.validateField(input.name, input.value);
+            if (result !== true) {
+              FormValidator.showFieldError(input, result);
+            } else {
+              FormValidator.showFieldSuccess(input);
+            }
+          });
+
+          // Clear error on input
+          input.addEventListener('input', () => {
+            if (input.classList.contains('error')) {
+              const result = FormValidator.validateField(input.name, input.value);
+              if (result === true) FormValidator.showFieldSuccess(input);
+            }
+          });
+        });
+
+        // Submit
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const termsError = document.getElementById('termsError');
+          const termsCheckbox = document.getElementById('terms');
+          if (!termsCheckbox.checked) {
+            termsError.textContent = 'You must agree to the terms and conditions';
+            termsError.classList.remove('hidden');
+            return;
+          }
+          termsError.classList.add('hidden');
+
+          const isValid = FormValidator.validateForm('admissionForm');
+          if (!isValid) {
+            Toast.show('Please fix the errors in the form', 'error');
+            // Scroll to first error
+            const firstError = form.querySelector('.error');
+            if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+
+          // Simulate submission
+          const submitBtn = document.getElementById('submitBtn');
+          submitBtn.innerHTML = '<svg class="animate-spin w-5 h-5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" opacity="0.3"/><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg> Submitting...';
+          submitBtn.disabled = true;
+
+          setTimeout(() => {
+            Toast.show('Application submitted successfully! We will contact you soon.', 'success');
+            form.reset();
+            form.querySelectorAll('.form-input').forEach(input => {
+              input.classList.remove('success', 'error');
+            });
+            sopCount.textContent = '0';
+            submitBtn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Submit Application';
+            submitBtn.disabled = false;
+            lucide.createIcons();
+          }, 2000);
+        });
+
+        // Reset
+        form.addEventListener('reset', () => {
+          setTimeout(() => {
+            form.querySelectorAll('.form-input').forEach(input => {
+              input.classList.remove('success', 'error');
+            });
+            form.querySelectorAll('.error-msg').forEach(el => el.classList.add('hidden'));
+            document.getElementById('termsError').classList.add('hidden');
+            sopCount.textContent = '0';
+          }, 10);
+        });
+      }
+    };
+
+    // ========== MODULE: Contact Form Handler ==========
+    const ContactFormHandler = {
+      init() {
+        const form = document.getElementById('contactForm');
+
+        // Add rules for contact form
+        FormValidator.rules.contactName = { required: true, minLength: 2, message: 'Please enter your full name' };
+        FormValidator.rules.contactEmail = { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Please enter a valid email' };
+        FormValidator.rules.contactSubject = { required: true, message: 'Please select a subject' };
+        FormValidator.rules.contactMessage = { required: true, minLength: 10, message: 'Please enter a message (min 10 characters)' };
+
+        // Real-time validation
+        form.querySelectorAll('.form-input[required]').forEach(input => {
+          input.addEventListener('blur', () => {
+            const result = FormValidator.validateField(input.name, input.value);
+            if (result !== true) FormValidator.showFieldError(input, result);
+            else FormValidator.showFieldSuccess(input);
+          });
+          input.addEventListener('input', () => {
+            if (input.classList.contains('error')) {
+              const result = FormValidator.validateField(input.name, input.value);
+              if (result === true) FormValidator.showFieldSuccess(input);
+            }
+          });
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const isValid = FormValidator.validateForm('contactForm');
+          if (!isValid) {
+            Toast.show('Please fill in all required fields correctly', 'error');
+            return;
+          }
+
+          const btn = form.querySelector('button[type="submit"]');
+          btn.innerHTML = '<svg class="animate-spin w-5 h-5 mx-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" opacity="0.3"/><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+          btn.disabled = true;
+
+          setTimeout(() => {
+            Toast.show('Message sent successfully! We\'ll get back to you within 24 hours.', 'success');
+            form.reset();
+            form.querySelectorAll('.form-input').forEach(input => {
+              input.classList.remove('success', 'error');
+            });
+            btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Send Message';
+            btn.disabled = false;
+            lucide.createIcons();
+          }, 1500);
+        });
+      }
+    };
+
+    // ========== MODULE: FAQ Renderer ==========
+    const FAQRenderer = {
+      faqs: [
+        { q: 'What is the admission process at Crestwood University?', a: 'The admission process involves: 1) Online application submission, 2) Appearing for CUEE (Crestwood University Entrance Exam), 3) Personal interview/counseling, and 4) Final offer based on combined performance.' },
+        { q: 'What are the eligibility criteria for B.Tech programs?', a: 'Candidates must have completed 10+2 with Physics, Chemistry, and Mathematics, scoring a minimum of 60% aggregate (55% for reserved categories). They must also qualify in CUEE.' },
+        { q: 'Does Crestwood offer scholarships?', a: 'Yes! We offer Merit Scholarships (up to 100% tuition waiver), Need-Based Aid, Sports Excellence Scholarships, and Research Fellowships. Over ₹50 Crores in scholarships are awarded annually.' },
+        { q: 'What is the placement scenario at Crestwood?', a: 'Crestwood maintains a 95.2% placement rate. Top recruiters include Google, Microsoft, Amazon, Goldman Sachs, McKinsey, and Deloitte. The average package is ₹12 LPA with the highest going up to ₹52 LPA.' },
+        { q: 'Is hostel accommodation available?', a: 'Yes, we provide on-campus hostel facilities for both boys and girls with AC/Non-AC options, mess facilities, 24/7 Wi-Fi, laundry, and recreational areas. Hostel fees range from ₹60,000 to ₹1,20,000 per year.' },
+        { q: 'Can I apply for multiple programs?', a: 'Yes, you can apply for up to 3 programs in a single application. However, a separate CUEE score may be required for certain programs. The application fee remains the same.' },
+        { q: 'What extracurricular activities are available?', a: 'Crestwood has 50+ student clubs including Robotics, Debate, Drama, Music, Sports, Entrepreneurship Cell, Photography, and more. We also have NCAA-level sports facilities and inter-university competition teams.' },
+      ],
+
+      init() {
+        const container = document.getElementById('faqContainer');
+        container.innerHTML = this.faqs.map((faq, i) => `
+          <div class="reveal faq-item bg-navy-50 rounded-2xl overflow-hidden border border-navy-100">
+            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" data-index="${i}">
+              <span class="font-semibold text-navy-900 pr-4">${faq.q}</span>
+              <i data-lucide="plus" class="w-5 h-5 text-navy-400 shrink-0 faq-icon transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+              <div class="px-6 pb-6 text-navy-500 leading-relaxed">${faq.a}</div>
+            </div>
+          </div>
+        `).join('');
+
+        lucide.createIcons();
+        this.bindToggles();
+      },
+
+      bindToggles() {
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const answer = item.querySelector('.faq-answer');
+            const icon = item.querySelector('.faq-icon');
+            const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.style.maxHeight = '0px');
+            document.querySelectorAll('.faq-icon').forEach(ic => ic.style.transform = 'rotate(0deg)');
+            document.querySelectorAll('.faq-item').forEach(fi => fi.classList.remove('bg-white', 'shadow-sm'));
+
+            if (!isOpen) {
+              answer.style.maxHeight = answer.scrollHeight + 'px';
+              icon.style.transform = 'rotate(45deg)';
+              item.classList.add('bg-white', 'shadow-sm');
+            }
+          });
+        });
+      }
+    };
+
+    // ========== MODULE: Toast ==========
+    const Toast = {
+      show(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = `
+          <div class="flex items-center gap-3">
+            <i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}" class="w-5 h-5 shrink-0"></i>
+            <span>${message}</span>
+          </div>
+        `;
+        lucide.createIcons();
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => toast.classList.remove('show'), 4000);
+      }
+    };
+
+    // ========== MODULE: Newsletter ==========
+    const Newsletter = {
+      init() {
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = e.target.querySelector('input');
+          const email = input.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            Toast.show('Please enter a valid email address', 'error');
+            return;
+          }
+          Toast.show('Successfully subscribed to our newsletter!', 'success');
+          input.value = '';
+        });
+      }
+    };
+
+    // ========== MODULE: Back to Top ==========
+    const BackToTop = {
+      init() {
+        document.getElementById('backToTop').addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    };
+
+    // ========== INIT ==========
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      Router.init();
+      NavbarEffect.init();
+      MobileMenu.init();
+      ScrollReveal.init();
+      CounterAnimator.init();
+      CourseRenderer.init();
+      AdmissionForm.init();
+      ContactFormHandler.init();
+      FAQRenderer.init();
+      Newsletter.init();
+      BackToTop.init();
+    });
+  </script>
+</body>
+</html>
